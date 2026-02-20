@@ -10,7 +10,7 @@ boto_session = Session()
 region = "ap-southeast-2"
 print(f"Using AWS region: {region}")
 
-required_files = [<MCP-Server-File>, 'requirements.txt']
+required_files = ['mcp_server.py', 'requirements.txt']
 for file in required_files:
     if not os.path.exists(file):
         raise FileNotFoundError(f"Required file {file} not found")
@@ -28,7 +28,7 @@ auth_config = {
 
 print("Configuring AgentCore Runtime...")
 response = agentcore_runtime.configure(
-    entrypoint="<MCP-Server-File>",
+    entrypoint="mcp_server.py",
     auto_create_execution_role=True,
     requirements_file="requirements.txt",
     region=region,

@@ -28,8 +28,7 @@ client = MCPClient(create_streamable_http_transport)
 
 ## The IAM group/user/ configured in ~/.aws/credentials should have access to Bedrock model
 yourmodel = BedrockModel(
-    model_id="global.anthropic.claude-haiku-4-5-20251001-v1:0", # may need to update model_id depending on region
-    temperature=0.7,
+    model_id="global.anthropic.claude-sonnet-4-20250514-v1:0", # may need to update model_id depending on region
     max_tokens=500,  # Limit response length
 )
 
