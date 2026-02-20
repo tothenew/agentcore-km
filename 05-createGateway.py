@@ -4,6 +4,7 @@ import utils
 REGION='ap-southeast-2'
 gw_client_id=<GATEWAY_CLIENT_ID>
 gw_cognito_discovery_url=<GATEWAY_COGNITO_URL>
+iam_role=<GW_IAM_ROLE>
 
 gateway_client = boto3.client('bedrock-agentcore-control', region_name=REGION)
 auth_config = {
@@ -13,7 +14,7 @@ auth_config = {
     }
 }
 create_response = gateway_client.create_gateway(name='ac-gateway-mcp-server',
-    roleArn='arn:aws:iam::456309723768:role/agentcore-sample-mcpgateway-role', # The IAM Role must have permissions to create/list/get/delete Gateway
+    roleArn=iam_role, 
     protocolType='MCP',
     protocolConfiguration={
         'mcp': {
